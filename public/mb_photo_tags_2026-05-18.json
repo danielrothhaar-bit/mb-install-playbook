@@ -1,0 +1,956 @@
+{
+  "20260302_162728.jpg": {
+    "room": "Pantry",
+    "phase": "Components",
+    "sku": "MB-404",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Large Unit that goes next to the brain housing. Should be flush to the brain housing to look like one wall unit. Needs to have  enough room for the door to open for reset with out scraping the adjacent wall. ",
+    "sort": ""
+  },
+  "20260303_092854.jpg": {
+    "room": "Dining Room",
+    "phase": "Environmentals",
+    "sku": "MB-120",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Effloor peel and stick flooring showing relationship of black transition strip and 1/4\" base board on top",
+    "sort": ""
+  },
+  "20260303_094047.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-313",
+    "day": "",
+    "stage": "",
+    "caption": "Mouse toss vent showing reset panel underneath",
+    "sort": ""
+  },
+  "20260303_094049.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-313",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Cheese toss vents A and B with reset panels open",
+    "sort": ""
+  },
+  "20260303_094102.jpg": {
+    "room": "Pantry",
+    "phase": "Components",
+    "sku": "MB-404",
+    "day": "",
+    "stage": "",
+    "caption": "Drop shelf showing inside with reset door open and shelves in dropped position",
+    "sort": ""
+  },
+  "20260303_094116.jpg": {
+    "room": "Pantry",
+    "phase": "Scenic",
+    "sku": "",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "PTE button with frost treatment around it",
+    "sort": ""
+  },
+  "20260303_094130.jpg": {
+    "room": "Pantry",
+    "phase": "Scenic",
+    "sku": "MB-405",
+    "day": "",
+    "stage": "",
+    "caption": "Scenic treatment of pantry showing a condensation finish using Triple Thick Polycrylic and a spray bottle to have it run, drip and spatter",
+    "sort": ""
+  },
+  "20260303_094145.jpg": {
+    "room": "Pantry",
+    "phase": "Scenic",
+    "sku": "MB-405",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Another view of the condensation finish in the pantry",
+    "sort": ""
+  },
+  "20260303_094209.jpg": {
+    "room": "Pantry",
+    "phase": "Scenic",
+    "sku": "MB-405",
+    "day": "",
+    "stage": "Shell",
+    "caption": "More of the pantry condensation finish",
+    "sort": ""
+  },
+  "20260303_094218.jpg": {
+    "room": "Pantry",
+    "phase": "Environmentals",
+    "sku": "MB-405",
+    "day": "",
+    "stage": "",
+    "caption": "Plastic sheeting installed in front of the pantry door (pantry side) - add note to game design list to define what sku this is part of",
+    "sort": ""
+  },
+  "20260303_094230.jpg": {
+    "room": "Pantry",
+    "phase": "Components",
+    "sku": "MB-317",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Close up on inside of Freezer door pocket door with black brushing strip installed",
+    "sort": ""
+  },
+  "20260303_094239.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-318",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Shot of marinara spatter on wall and adjacent butcher block. ",
+    "sort": ""
+  },
+  "20260303_094247.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-311",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Utensil match placement with scenic finish. Stationary  utensils should be screwed on so they are not removable",
+    "sort": ""
+  },
+  "20260303_094419.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-102",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Dining room window without curtains",
+    "sort": ""
+  },
+  "20260303_094437.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Overall of prep showing relationships of informant window, Cheese Toss Vents A- above window, Cheese toss B, above prep station, Mouse Vent- attatched to pipe drop and sink. ",
+    "sort": ""
+  },
+  "20260303_094440.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-317",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Freezer door without decor on top. Shows scenic ageing finish on door",
+    "sort": ""
+  },
+  "20260303_094450.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-317",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Shows frost treatment on freezer door window looking into the pantry",
+    "sort": ""
+  },
+  "20260313_101737.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-012",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Dish rack stacked with all 3 racks revealing the number \"8\" once stacked",
+    "sort": ""
+  },
+  "20260313_101900.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-012",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Dish rack side view with all 3 blue racks stacked with grease/ dirt ageing on corners to help indicate alignment of dish rack",
+    "sort": ""
+  },
+  "20260313_101905.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-012",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Another view of blue dish rack",
+    "sort": ""
+  },
+  "20260313_102426.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-003",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Drinks showing in correct order based on fill level",
+    "sort": ""
+  },
+  "20260313_105912.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-108",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Host stand against wall. Front pops open revealing the menu inside when the phone (other side) is solved. Must always be near entrance per standards and have enough room to stand in front of and behind",
+    "sort": ""
+  },
+  "20260313_110008.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-108",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Host Stand from back side showing phone inside. Host stand coincides with Cheese clock- spinning clock casues different layouts to appear on plexi on top of host stand (LED and PCB board underneath).",
+    "sort": ""
+  },
+  "20260313_110025.jpg": {
+    "room": "Dining Room",
+    "phase": "Environmentals",
+    "sku": "MB-118",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Entry door showing door skin with ROSSOS logo",
+    "sort": ""
+  },
+  "20260313_110031.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-102",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Dinining room next to cheese clock and wine crate. Shows relationship of trim and paneling with it",
+    "sort": ""
+  },
+  "20260313_110036.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-109",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Wine Crate- place on floor at an angle kicked out from wall enough so when it swings open it doesnt hit the wall. Needs jack chain on the inside to keep it from fully swinging open. Secured to floor",
+    "sort": ""
+  },
+  "20260313_110040.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-115",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Cheese clock- spins revealing clock times underneath, Triggers different layouts on host stand",
+    "sort": ""
+  },
+  "20260313_110050.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-104",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Bar showing LED lighting underneath, cabinet with swinging door, wine rack, tap pulls and POS system on top. Shows 1/4\" round capping peel and stick flooring, and critical black transition sttrip placement that aligns with the inside corner of the bar",
+    "sort": ""
+  },
+  "20260313_110106.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-111",
+    "day": "",
+    "stage": "Finished",
+    "caption": "POS System, mounted to bar",
+    "sort": ""
+  },
+  "20260313_110111.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-106",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Shows tap pull with correct handle placement. Tap Handles should not hit the wall behind them. Pulling in correct order will trigger bar cabinet door to pop open",
+    "sort": ""
+  },
+  "20260313_110122.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-104",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Bar with bar stool. Shows continuation of LED lighting with brick clad finish on the exterior of it. Should be clad in Thin Brick onsite",
+    "sort": ""
+  },
+  "20260313_110147.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-201",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Double doors on Dining room side swing into service side. Should spring open when POS system puzzle is solved",
+    "sort": ""
+  },
+  "20260313_110209.jpg": {
+    "room": "Service",
+    "phase": "Components",
+    "sku": "MB-202",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Inside of lockers. Secured to the wall ",
+    "sort": ""
+  },
+  "20260313_110212.jpg": {
+    "room": "Service",
+    "phase": "Components",
+    "sku": "MB-202",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Lockers from angle that shows graffiti side out",
+    "sort": ""
+  },
+  "20260313_110223.jpg": {
+    "room": "Service",
+    "phase": "Components",
+    "sku": "MB-202",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Lockers closed showing lock placement and names of each locker. Gum placed near cassandras locker as part of puzzle related clue to gum digits",
+    "sort": ""
+  },
+  "20260313_110226.jpg": {
+    "room": "Service",
+    "phase": "Components",
+    "sku": "MB-202",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "",
+    "sort": ""
+  },
+  "20260313_110228.jpg": {
+    "room": "Service",
+    "phase": "Components",
+    "sku": "",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Feed back bin. Note to game design to determine sku",
+    "sort": ""
+  },
+  "20260313_110240.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-302",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Shows togo station placement with Pizza boxes (tech hidden inside) and receipt printer. Receipt printer will trigger when utensil match is solved giving code to spatula holder. When pizza is recived pizza is placed in to go box to trigger informant window video",
+    "sort": ""
+  },
+  "20260313_110243.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-305",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Prep station ",
+    "sort": ""
+  },
+  "20260313_110245.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-305",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "",
+    "sort": ""
+  },
+  "20260313_110252.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-308",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Pizza oven with scenic finish- heavy charring, dirt, grease around it. n",
+    "sort": ""
+  },
+  "20260313_110258.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-308",
+    "day": "",
+    "stage": "Finished",
+    "caption": "FInish shot of pizza oven showing pop open grate- when solved grate pops open revealing charred recipe. Pizza spatula goes into oven, triggering pizza to drop from above",
+    "sort": ""
+  },
+  "20260313_110301.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-307",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Stove showing heavy charring scenic treatment behind. Stove itself still needs age/ dirt grease- too clean in this photo. Shows stove pot on top",
+    "sort": ""
+  },
+  "20260313_110305.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-306",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Hood, Pizza Oven and stove all in relation to each other. hood always above stove. Turning all the knobs in the \"ON\" direction activates the soup. ",
+    "sort": ""
+  },
+  "20260313_110311.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-317",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Freezer door with diamond plating all the way to the floor and overall scenic treatment. ",
+    "sort": ""
+  },
+  "20260313_110318.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-309",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Pans in their correct layout and starting orientation",
+    "sort": ""
+  },
+  "20260313_110344.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-309",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Pans in their correct layout when guests flip them around. Must be able to be flipped. Secured with chain",
+    "sort": ""
+  },
+  "20260313_110347.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Tech",
+    "sku": "MB-311",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Utensil match with affixed permanent utensils and outline layout of missing utensils (moveable in game)",
+    "sort": ""
+  },
+  "20260313_110350.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-304",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Dish rack affixed to shelf above sink. Attatched with silver and yellow zipties to match rack and shelf",
+    "sort": ""
+  },
+  "20260313_110355.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-304",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "",
+    "sort": ""
+  },
+  "20260313_110358.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Tech",
+    "sku": "MB-316",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "",
+    "sort": ""
+  },
+  "20260313_110402.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-504",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Lights with scenic dirt and bugs in them",
+    "sort": ""
+  },
+  "20260313_110408.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-504",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Light with dirt age and bugs in them",
+    "sort": ""
+  },
+  "20260313_110411.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-301",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "",
+    "sort": ""
+  },
+  "20260313_110418.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-313",
+    "day": "",
+    "stage": "",
+    "caption": "Cheese toss and mouse vent with scenic dirt and ageing ",
+    "sort": ""
+  },
+  "20260313_110422.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-314",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Pipe drop mounted to wall- always next to mouse vent. With red bucket underneath- to catch meat ball. There should always be enough room to fit hand underneath and reach into the bucket. Reset should be accessible for game guides",
+    "sort": ""
+  },
+  "20260313_110435.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-303",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Sink with drano jug and spill. Mop bucket affixed to bottom shelf. Green bus tub comes affixed on top. ",
+    "sort": ""
+  },
+  "20260313_110438.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-303",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Sink, yellow dish rack, pipe drop and utensil match in relation to each other",
+    "sort": ""
+  },
+  "20260313_110542.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Components",
+    "sku": "MB-312",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Spatula holder with spatula inside mounted to the wall",
+    "sort": ""
+  },
+  "20260313_110626.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-103",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Table with chairs on either side. Chair rail runs up to table. Chairs are always faced outward with backs pointed towards the wall. should be enough room to get in and out of both chairs",
+    "sort": ""
+  },
+  "20260313_110631.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-105",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Note for game design if this will be in P&I package instead of a component now",
+    "sort": ""
+  },
+  "20260313_110640.jpg": {
+    "room": "Dining Room",
+    "phase": "Scenic",
+    "sku": "MB-113",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Champage celebration photo shown above POS system. This is a standard- always needs to be above POS stand",
+    "sort": ""
+  },
+  "20260412_162801.jpg": {
+    "room": "Dining Room",
+    "phase": "Environmentals",
+    "sku": "MB-120",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Walls showing in process shot of green wainscoting and gold trim getting added",
+    "sort": ""
+  },
+  "20260412_162809.jpg": {
+    "room": "Dining Room",
+    "phase": "Environmentals",
+    "sku": "MB-120",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Second angle of green wainscoting. Note relation to Dining Room window tv",
+    "sort": ""
+  },
+  "20260413_124855.jpg": {
+    "room": "Dining Room",
+    "phase": "Environmentals",
+    "sku": "MB-120",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Process shot of gold trim getting added. Note to game design to spec trim. Note that trimming entire room takes 1 person about 2.5 days (25 hours)",
+    "sort": ""
+  },
+  "20260413_125920.jpg": {
+    "room": "Dining Room",
+    "phase": "Components",
+    "sku": "MB-120",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Process shot of Dining room with Trellis, foliage, lighting and investigation board.",
+    "sort": ""
+  },
+  "20260413_125931.jpg": {
+    "room": "Dining Room",
+    "phase": "Scenic",
+    "sku": "MB-120",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Updated overall with show of curtains on dining room window TV",
+    "sort": ""
+  },
+  "20260413_130025.jpg": {
+    "room": "Dining Room",
+    "phase": "Scenic",
+    "sku": "MB-601",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Good shot of overall dining room with decor. Note olive oil bottle shelf placement above bar (standard), hanging foliage and hanging lights",
+    "sort": ""
+  },
+  "20260416_174625.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-601",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Overall shot of decor in prep. Note pans under yellow dish rack are secured to both the shelf above and to the wall so guests can not pull them or flip them ",
+    "sort": ""
+  },
+  "20260416_174641.jpg": {
+    "room": "Pantry",
+    "phase": "Scenic",
+    "sku": "MB-601",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Overall shot of decor above drop shelf and brain housing. ",
+    "sort": ""
+  },
+  "20260416_174647.jpg": {
+    "room": "Pantry",
+    "phase": "Scenic",
+    "sku": "MB-601",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Second shot of decor above drop shelf",
+    "sort": ""
+  },
+  "20260416_174657.jpg": {
+    "room": "Pantry",
+    "phase": "Scenic",
+    "sku": "MB-601",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Second shot of decor pans under yellow dish rack. Screws hidden with painted apoxie to look like grime. Various cleaning utensils affixed to shelves above green dish rack. Hand washing signage affixed above sink",
+    "sort": ""
+  },
+  "20260416_174700.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-601",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Overall shot of decor and scenic treatment. ",
+    "sort": ""
+  },
+  "20260416_174705.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-303",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Mop bucket with dirty rags (decor). Rags have been dipped in glue to stiffen and make durable and affixed with fasteners to mop bucket. Wet floor sign affixed to wall and floor propped against sink",
+    "sort": ""
+  },
+  "20260416_174709.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-601",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Shelves with various dishes, appliances and bottles affixed. All items want to look haphazardly placed, not clean and organized. Note to game design to facilitate getting decor pre attatched to shelves in production",
+    "sort": ""
+  },
+  "20260416_174710.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-601",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Shelves with addtional decor. Pizza boxes stacked above togo station",
+    "sort": ""
+  },
+  "20260416_174713.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "Scenic",
+    "sku": "MB-601",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Decor placed through out prep. Keeping food items close to prep station (with other food) and items such as rollers, spice shakers, pasta tools near \"food work space\" so it makes sense in the world of the game. Colanders and fry baskets mounted to the walls with hooks and screws so they can't be removed. Everything affixed down",
+    "sort": ""
+  },
+  "20260416_174721.jpg": {
+    "room": "Service",
+    "phase": "Scenic",
+    "sku": "MB-602",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Service wall with ACM printed posters. Caterinas surprise retirement meal is clue related, other poster is not. Note 2 dirty aprons hanging on hooks on the wall (do not need to be affixed so guests can play with them)",
+    "sort": ""
+  },
+  "20260416_174724.jpg": {
+    "room": "Service",
+    "phase": "Scenic",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Service overall showing final scenic, bus tub placement, cork board and other 2 aprons hanging underneath.",
+    "sort": ""
+  },
+  "20260416_174733.jpg": {
+    "room": "Dining Room",
+    "phase": "Scenic",
+    "sku": "",
+    "day": "",
+    "stage": "",
+    "caption": "Looking into dining room from service through double doors. Note decor, table cloth and lamp, chalk outlines placement and serving tray",
+    "sort": ""
+  },
+  "20260416_174737.jpg": {
+    "room": "Dining Room",
+    "phase": "Scenic",
+    "sku": "MB-101",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Investigation board in relation to dining room window and clock. Overall photo of finished room with decor and gold trim",
+    "sort": ""
+  },
+  "20260416_174740.jpg": {
+    "room": "Dining Room",
+    "phase": "Tech",
+    "sku": "",
+    "day": "",
+    "stage": "In-progress",
+    "caption": "Overall of dining room with decor and scenic finishes and bar access",
+    "sort": ""
+  },
+  "20260416_174745.jpg": {
+    "room": "Dining Room",
+    "phase": "Scenic",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Overall of dining room with all components, environmentals, decor and finishes",
+    "sort": ""
+  },
+  "20260416_174747.jpg": {
+    "room": "Dining Room",
+    "phase": "Scenic",
+    "sku": "",
+    "day": "",
+    "stage": "",
+    "caption": "",
+    "sort": ""
+  },
+  "20260416_174755.jpg": {
+    "room": "Dining Room",
+    "phase": "Scenic",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260416_174757.jpg": {
+    "room": "Dining Room",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260416_174811.jpg": {
+    "room": "Service",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260416_174843.jpg": {
+    "room": "Service",
+    "phase": "Scenic",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Mop detail in service. Resin'd to floor to look like dirty water, handle secured to wall",
+    "sort": ""
+  },
+  "20260417_082040.jpg": {
+    "room": "Dining Room",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260417_082044.jpg": {
+    "room": "Service",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "View of finished dining room through service and double doors",
+    "sort": ""
+  },
+  "20260417_161349.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Overall of all decor, finishes and components in Prep",
+    "sort": ""
+  },
+  "20260417_161352.jpg": {
+    "room": "Kitchen/Prep",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "Overall of prep decor and finishes",
+    "sort": ""
+  },
+  "20260417_161359.jpg": {
+    "room": "Dining Room",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260417_161402.jpg": {
+    "room": "Dining Room",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260417_161408.jpg": {
+    "room": "Dining Room",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260417_161414.jpg": {
+    "room": "Pantry",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260417_161418.jpg": {
+    "room": "Pantry",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260417_161425.jpg": {
+    "room": "Pantry",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260417_161436.jpg": {
+    "room": "Service",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260417_161443.jpg": {
+    "room": "Service",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260417_162251.jpg": {
+    "room": "Dining Room",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260417_162254.jpg": {
+    "room": "Service",
+    "phase": "Components",
+    "sku": "MB-201",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260417_162302.jpg": {
+    "room": "Dining Room",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260417_162311.jpg": {
+    "room": "Dining Room",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260417_162313.jpg": {
+    "room": "Dining Room",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  },
+  "20260417_162334.jpg": {
+    "room": "Dining Room",
+    "phase": "",
+    "sku": "",
+    "day": "",
+    "stage": "Finished",
+    "caption": "",
+    "sort": ""
+  }
+}

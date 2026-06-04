@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Murder Meatball — Game Design Hub (V1→V2)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --maroon: #8B0000; --maroon-dark: #5a0202; --indigo: #2E2A3E; --gold: #C8A951;
+    --cream: #FDF6E3; --bg: #F8F5F0; --ink: #1F1B24; --muted: #6F6A78;
+    --line: #E1DAD0; --ok: #2D7D46; --teg: #0B5394;
+    --crit: #B91C1C; --high: #DC2626; --med: #B5651D; --low: #6F6A78; --done: #15803D;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  .hero { background: linear-gradient(135deg, #5B21B6 0%, #2E2A3E 100%); color: white; padding: 64px 32px 96px; position: relative; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 30% 40%, rgba(200,169,81,0.2), transparent 40%); }
+  .hero-inner { position: relative; max-width: 1100px; margin: 0 auto; }
+  .eyebrow { letter-spacing: 0.2em; text-transform: uppercase; font-size: 12px; color: var(--gold); margin-bottom: 8px; }
+  .hero h1 { font-size: 48px; margin: 0 0 12px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero h2 { font-size: 22px; margin: 0 0 24px; font-weight: 400; opacity: 0.85; }
+  .meta-strip { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .meta-strip > div { background: rgba(255,255,255,0.08); padding: 8px 14px; border-radius: 20px; font-size: 13px; }
+  .meta-strip strong { color: var(--gold); }
+  nav.tabs { position: sticky; top: 0; z-index: 10; background: white; border-bottom: 1px solid var(--line); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  nav.tabs ul { list-style: none; margin: 0; padding: 0 32px; display: flex; gap: 4px; max-width: 1100px; margin: 0 auto; overflow-x: auto; }
+  nav.tabs li { flex-shrink: 0; }
+  nav.tabs a { display: block; padding: 16px 14px; text-decoration: none; color: var(--ink); font-weight: 500; font-size: 14px; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; }
+  nav.tabs a:hover { color: #5B21B6; border-color: var(--gold); }
+  nav.tabs a.active { color: #5B21B6; border-color: #5B21B6; }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px; }
+  section.panel { background: white; border-radius: 16px; padding: 32px; margin: -48px 0 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid var(--line); }
+  section.panel + section.panel { margin-top: 32px; }
+  section h2 { color: #5B21B6; margin: 0 0 8px; font-size: 28px; }
+  section .lede { color: var(--muted); margin: 0 0 24px; font-size: 16px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 24px 0; }
+  .stat { background: linear-gradient(135deg, white, var(--cream)); border: 1px solid var(--line); border-radius: 12px; padding: 18px; text-align: center; }
+  .stat .num { font-size: 32px; font-weight: 800; color: #5B21B6; line-height: 1; }
+  .stat .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 6px; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.data th, table.data td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data th { background: #2E2A3E; color: white; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+  table.data tbody tr:nth-child(even) { background: #FAF7F2; }
+  table.data tbody tr td:first-child { font-family: 'SF Mono', Menlo, monospace; color: #5B21B6; font-weight: 700; white-space: nowrap; }
+  table.obs tbody tr td:first-child { color: var(--muted); text-decoration: line-through; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .badge-new { background: #DCEDDF; color: #15803D; }
+  .badge-rename { background: #FEF3C7; color: #92400E; }
+  .badge-renum { background: #EDE9FE; color: #5B21B6; }
+  .badge-consol { background: #FBE6D2; color: #B5651D; }
+  .priority { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .p-critical { background: #FECACA; color: var(--crit); }
+  .p-high { background: #FED7AA; color: var(--high); }
+  .p-medium { background: #FEF3C7; color: var(--med); }
+  .p-low { background: #E5E7EB; color: var(--low); }
+  .p-done { background: #DCEDDF; color: var(--done); text-decoration: line-through; }
+  .muted { color: var(--muted); font-size: 12px; }
+  /* Inconsistency cards */
+  .incon-card { background: white; border: 1px solid var(--line); border-left: 4px solid #5B21B6; border-radius: 8px; margin-bottom: 10px; }
+  .incon-card summary { padding: 12px 16px; cursor: pointer; user-select: none; list-style: none; display: flex; gap: 12px; align-items: center; }
+  .incon-card summary::-webkit-details-marker { display: none; }
+  .incon-card summary::before { content: "▸"; color: #5B21B6; font-size: 12px; transition: transform 0.2s; }
+  .incon-card[open] summary::before { transform: rotate(90deg); }
+  .incon-area { background: var(--cream); color: var(--maroon); padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; min-width: 140px; }
+  .incon-item { font-weight: 600; font-size: 14px; flex: 1; }
+  .incon-body { padding: 0 16px 16px 32px; border-top: 1px solid var(--line); }
+  .incon-body h5 { color: #5B21B6; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; margin: 12px 0 6px; }
+  .incon-body ul.sources { margin: 0; padding-left: 18px; font-size: 13px; }
+  .incon-body ul.sources li { margin-bottom: 5px; }
+  .incon-body p.fix { background: #F1F8E9; border-left: 3px solid var(--done); padding: 8px 12px; border-radius: 0 4px 4px 0; margin: 12px 0 0; font-size: 13px; }
+  details.collapser > summary { cursor: pointer; padding: 8px 0; color: var(--indigo); font-weight: 600; user-select: none; }
+  footer { text-align: center; padding: 32px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">V1 → V2 Game Design Checklist</div>
+    <h1>Murder Meatball</h1>
+    <h2>SKU reconciliation · V2 action items · Cross-doc inconsistencies</h2>
+    <div class="meta-strip">
+      <div><strong>Canonical SKUs:</strong> 66 active</div>
+      <div><strong>Obsolete removed:</strong> 9</div>
+      <div><strong>SKU changes:</strong> 17</div>
+      <div><strong>V2 actions:</strong> 32</div>
+      <div><strong>Inconsistencies:</strong> 22</div>
+    </div>
+  </div>
+</div>
+
+<nav class="tabs">
+  <ul>
+    <li><a href="#overview" class="active">Overview</a></li>
+    <li><a href="#sku-changes">SKU changes</a></li>
+    <li><a href="#obsolete">Obsolete SKUs</a></li>
+    <li><a href="#v2-actions">V2 action items</a></li>
+    <li><a href="#inconsistencies">Cross-doc inconsistencies</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section class="panel" id="overview">
+  <h2>Overview</h2>
+  <p class="lede">This is the Game Design companion to the Install Hub. It's the V1→V2 checklist: what SKUs changed, what V2 design work needs to land before the next install kicks off, and every cross-document inconsistency we found between the Shop Deliverables sheet, MB Install Scope, MB TEG Standards, MB INSTALL ELEVATIONS PDF, and the V1 Berry Hill build photos.</p>
+  <div class="stats-grid">
+    <div class="stat"><div class="num">17</div><div class="lbl">SKU changes</div></div>
+    <div class="stat"><div class="num">9</div><div class="lbl">Obsolete</div></div>
+    <div class="stat"><div class="num">32</div><div class="lbl">V2 actions</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl">Critical</div></div>
+    <div class="stat"><div class="num">14</div><div class="lbl">High priority</div></div>
+    <div class="stat"><div class="num">22</div><div class="lbl">Inconsistencies</div></div>
+  </div>
+  <p style="margin-top:20px;font-size:14px;color:var(--muted)">Companion: <strong style="color:#5B21B6">Install Hub</strong> (room-by-room install playbook, 25-day timeline, GC handoff, process photos).</p>
+</section>
+
+<section class="panel" id="sku-changes">
+  <h2>SKU reconciliation</h2>
+  <p class="lede">V1 MB Install Scope SKUs mapped to the canonical Shop Deliverables list. Every change below is something that needs to flow back into install elevations, BOMs, work orders, ISOT folders, and the TEG Standards Components sheet.</p>
+  <table class="data">
+    <thead><tr><th>Canonical SKU</th><th>What changed</th><th>Type</th><th>Action required</th></tr></thead>
+    <tbody><tr><td><strong>MB-109</strong></td><td>Crate → Wine Crate</td><td><span class="badge badge-rename">Rename</span></td><td><span class="muted">Update TEG Standards if it still says Crate.</span></td></tr><tr><td><strong>MB-112</strong></td><td>← was MB-113 Chalk Outline</td><td><span class="badge badge-renum">Renumber</span></td><td><span class="muted">All docs should reference MB-112 now.</span></td></tr><tr><td><strong>MB-113</strong></td><td>← was MB-114 Regular's Frame, renamed Framed Photos</td><td><span class="badge badge-rename">Renumber + rename</span></td><td><span class="muted">Now consolidates Regular's Frame + Newspaper Article + Champagne Celebration Photo + Hours of Operation poster.</span></td></tr><tr><td><strong>MB-114</strong></td><td>← was MB-115 Chalkboard</td><td><span class="badge badge-renum">Renumber</span></td><td><span class="muted">—</span></td></tr><tr><td><strong>MB-115</strong></td><td>← was MB-117 Clock</td><td><span class="badge badge-renum">Renumber</span></td><td><span class="muted">—</span></td></tr><tr><td><strong>MB-117</strong></td><td>← was MB-119 Clue TV → Dining Room Clue TV</td><td><span class="badge badge-renum">Renumber</span></td><td><span class="muted">—</span></td></tr><tr><td><strong>MB-118</strong></td><td>← was MB-120 Entrance Door Skin → Entry Door Skin</td><td><span class="badge badge-renum">Renumber</span></td><td><span class="muted">—</span></td></tr><tr><td><strong>MB-119</strong></td><td>← was MB-121 Beams</td><td><span class="badge badge-renum">Renumber</span></td><td><span class="muted">—</span></td></tr><tr><td><strong>MB-120</strong></td><td>← was MB-123 Walls &amp; Trim + MB-122 Room Decor</td><td><span class="badge badge-consol">Consolidate</span></td><td><span class="muted">Walls/Floors/Ceilings rolled into a single per-room SKU. Trim package broke out to MB-603.</span></td></tr><tr><td><strong>MB-205</strong></td><td>Service Walls &amp; Trim → Service Walls, Floors, Ceilings</td><td><span class="badge badge-consol">Consolidate</span></td><td><span class="muted">Floors no longer separate SKU. Trim went to MB-603.</span></td></tr><tr><td><strong>MB-304</strong></td><td>Dish Rack → Dish Rack (yellow)</td><td><span class="badge badge-consol">Disambiguate</span></td><td><span class="muted">Distinguishes from MB-011 (red) and MB-012 (blue).</span></td></tr><tr><td><strong>MB-315</strong></td><td>(NEW) Kitchen Door</td><td><span class="badge badge-new">NEW SKU</span></td><td><span class="muted">Game Design to define purpose, location, hardware, scenic finish. TEG already lists it under Prep components.</span></td></tr><tr><td><strong>MB-318</strong></td><td>Prep Walls &amp; Trim → Prep Walls, Floor, Ceiling</td><td><span class="badge badge-consol">Consolidate</span></td><td><span class="muted">—</span></td></tr><tr><td><strong>MB-405</strong></td><td>Pantry Walls &amp; Trim → Pantry Walls, Floor, Ceiling</td><td><span class="badge badge-consol">Consolidate</span></td><td><span class="muted">—</span></td></tr><tr><td><strong>MB-503</strong></td><td>AVIT → AV / IT Package</td><td><span class="badge badge-rename">Rename</span></td><td><span class="muted">—</span></td></tr><tr><td><strong>MB-505</strong></td><td>Clux Box → Clue Box</td><td><span class="badge badge-consol">Typo fix</span></td><td><span class="muted">—</span></td></tr><tr><td><strong>MB-603</strong></td><td>Lumber and Trim Package</td><td><span class="badge badge-consol">Split out</span></td><td><span class="muted">Now its own SKU (was inside MB-123 walls package).</span></td></tr></tbody>
+  </table>
+</section>
+
+<section class="panel" id="obsolete">
+  <h2>Obsolete SKUs removed</h2>
+  <p class="lede">Strikethrough on the Shop Deliverables sheet. These were in V1 but are out for V2. Some are still referenced in other docs — see <a href="#inconsistencies">Cross-doc inconsistencies</a> for cleanup actions.</p>
+  <table class="data obs">
+    <thead><tr><th>SKU</th><th>Name</th><th>V1 description (for reference)</th><th>Action</th></tr></thead>
+    <tbody>
+  <tr>
+    <td><strong>MB-001</strong></td>
+    <td>Evidence Case</td>
+    <td><span class="muted">—</span></td>
+    <td><span class="muted">Strikethrough in Shop Deliverables. Drop from scope.</span></td>
+  </tr>
+  <tr>
+    <td><strong>MB-002</strong></td>
+    <td>Evidence Markers</td>
+    <td><span class="muted">—</span></td>
+    <td><span class="muted">Strikethrough in Shop Deliverables. Drop from scope.</span></td>
+  </tr>
+  <tr>
+    <td><strong>MB-009</strong></td>
+    <td>Feedback Sheets</td>
+    <td><span class="muted">—</span></td>
+    <td><span class="muted">Strikethrough in Shop Deliverables. Drop from scope.</span></td>
+  </tr>
+  <tr>
+    <td><strong>MB-017</strong></td>
+    <td>Charred Recipe</td>
+    <td><span class="muted">—</span></td>
+    <td><span class="muted">Strikethrough in Shop Deliverables. Drop from scope.</span></td>
+  </tr>
+  <tr>
+    <td><strong>MB-019</strong></td>
+    <td>Recipe Book</td>
+    <td><span class="muted">—</span></td>
+    <td><span class="muted">Strikethrough in Shop Deliverables. Drop from scope.</span></td>
+  </tr>
+  <tr>
+    <td><strong>MB-116</strong></td>
+    <td>Champagne Box</td>
+    <td><span class="muted">The Hours of Operation sign is posted near the host stand. Guests will utilize the hours on the sign corresponding with the clock and host stand to determine a code.</span></td>
+    <td><span class="muted">Strikethrough in Shop Deliverables. Drop from scope.</span></td>
+  </tr>
+  <tr>
+    <td><strong>MB-203</strong></td>
+    <td>Feedback Bin</td>
+    <td><span class="muted">—</span></td>
+    <td><span class="muted">Strikethrough in Shop Deliverables. Drop from scope.</span></td>
+  </tr>
+  <tr>
+    <td><strong>MB-402</strong></td>
+    <td>Poster Compartment</td>
+    <td><span class="muted">—</span></td>
+    <td><span class="muted">Strikethrough in Shop Deliverables. Drop from scope.</span></td>
+  </tr>
+  <tr>
+    <td><strong>MB-403</strong></td>
+    <td>Conspiracy Board</td>
+    <td><span class="muted">—</span></td>
+    <td><span class="muted">Strikethrough in Shop Deliverables. Drop from scope.</span></td>
+  </tr></tbody>
+  </table>
+</section>
+
+<section class="panel" id="v2-actions">
+  <h2>V2 Game Design action items</h2>
+  <p class="lede">Re-design and definition work that needs to land before the next install. Priorities: <span class="priority p-critical">Critical</span> = blocks next install; <span class="priority p-high">High</span> = significant Game Design lift; <span class="priority p-medium">Medium</span> = standard pre-install resolve; <span class="priority p-low">Low</span> = nice-to-have; <span class="priority p-done">Done</span> = already resolved.</p>
+  <table class="data">
+    <thead><tr><th>SKU</th><th>Item</th><th>Priority</th><th>Detail</th></tr></thead>
+    <tbody><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-104</strong></td>
+  <td><strong>Bar — flippable left/right facing cabinet</strong></td>
+  <td><span class="priority p-high">High</span></td>
+  <td>V2 must support either left or right facing for site flexibility. T-shape long + gum side configurable.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-101</strong></td>
+  <td><strong>Investigation Board — bottom portion + plexi graphic</strong></td>
+  <td><span class="priority p-high">High</span></td>
+  <td>Build bottom portion (V1 not yet built). Replace plexi with updated graphic. Confirm chair-back clearance in standards (note from V1 punch).</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-109</strong></td>
+  <td><strong>Wine Crate — clarify wine bottles for crate (lock code dependency)</strong></td>
+  <td><span class="priority p-medium">Medium</span></td>
+  <td>Confirm which wine bottles go in crate — this drives lock code for puzzle solve.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-112</strong></td>
+  <td><strong>Chalk Outline — SKU + graphics in ISOT</strong></td>
+  <td><span class="priority p-medium">Medium</span></td>
+  <td>Add SKU + graphics to ISOT. Verify install method (elevations vs. doc). Order QTY 2 backstock. Find updated vinyl at Swan.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-113</strong></td>
+  <td><strong>Framed Photos — graphic deliverables</strong></td>
+  <td><span class="priority p-high">High</span></td>
+  <td>Mikael's Newspaper Article, Champagne Celebration Photo, Hours of Operation, plus 14 photos hung per elevations. Production to deliver graphics; install method verified.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-114</strong></td>
+  <td><strong>Chalkboard — AFF, stain, mounting</strong></td>
+  <td><span class="priority p-low">Low</span></td>
+  <td>Confirm AFF on elevations. Confirm stain (Red Mahogany). Confirm mounting method.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-115</strong></td>
+  <td><strong>Clock — mount method + V2 on/off light</strong></td>
+  <td><span class="priority p-low">Low</span></td>
+  <td>Mount: screw through inside, under face. V2 add: light to indicate clock on/off state.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-119</strong></td>
+  <td><strong>Beams — location, foliage specs, length cut-down</strong></td>
+  <td><span class="priority p-medium">Medium</span></td>
+  <td>Verify location on elevations (frames bar). Lock foliage specs. Ship adjustable + dictate cut-down length so installer can cut to site ceiling height.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-120</strong></td>
+  <td><strong>Dining Walls/Floors/Ceilings — elevation standards</strong></td>
+  <td><span class="priority p-high">High</span></td>
+  <td>Define elevation standards for wall paneling consolidated package. Include Phase 2 upgrade scope: gold pinstripe trim layout, SW CASCADES lower wainscoting paint code, trellis/foliage placement diagram. Add reference image of black aluminum transition strip → bar relationship.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-205/318/405</strong></td>
+  <td><strong>★ NEW: Spec a gray baseboard for V2</strong></td>
+  <td><span class="priority p-high">High</span></td>
+  <td>Current rubber baseboard is black. V2 should switch to a GRAY baseboard to better match the SW Serious Gray treadplex floors in Service/Prep/Pantry. Spec product, source, and replace in MB-205/MB-318/MB-405 packages.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-311</strong></td>
+  <td><strong>★ Utensil Match — reassess for V2</strong></td>
+  <td><span class="priority p-high">High</span></td>
+  <td>V1 conflict: max metal interferes with NFC reader on evidence. V2 entirely reassess. Options: alternative substrate, alternate reader tech, or reposition reader.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-401</strong></td>
+  <td><strong>★ Tetris Shelf — ENTIRELY DEAD, update install info</strong></td>
+  <td><span class="priority p-critical">Critical</span></td>
+  <td>V1 Tetris Shelf is dead per latest. Game Design must update install info entirely — including: replacement component spec, install method, magnet/sensor location, food container vs. alternative, ISOT folder, install elevation update. Coordinate with Production + R&amp;D for new food specs.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-203</strong></td>
+  <td><strong>Feedback Bin — OBSOLETE</strong></td>
+  <td><span class="priority p-done">Done</span></td>
+  <td>Removed from canonical SKU list. Update TEG Standards sheet to delete the entry.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-301</strong></td>
+  <td><strong>Informant Window — non-short-wall solution</strong></td>
+  <td><span class="priority p-high">High</span></td>
+  <td>V1 only worked on short wall. V2 must support long-wall placement OR confirm short-wall requirement is non-negotiable for all instances.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-302</strong></td>
+  <td><strong>To Go Station — printed pizza boxes</strong></td>
+  <td><span class="priority p-medium">Medium</span></td>
+  <td>Add printed pizza boxes when graphic is printed. Channel-through depth confirmed.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-307</strong></td>
+  <td><strong>Stove — conduit for air drop</strong></td>
+  <td><span class="priority p-high">High</span></td>
+  <td>Follow up with architect on conduit spec. Insulation + ventilation + silencer outstanding from V1. Beacon on stove lid confirmed for V2.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-309</strong></td>
+  <td><strong>Pans — graphic update + clue button callouts</strong></td>
+  <td><span class="priority p-medium">Medium</span></td>
+  <td>Update graphic to clover. Double-check architect sets and callouts for clue button and other components.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-311</strong></td>
+  <td><strong>Utensil Match — max metal vs. NFC reader conflict</strong></td>
+  <td><span class="priority p-high">High</span></td>
+  <td>V1 finding: max metal doesn't work with NFC reader on evidence. V2 solution required. Trim secured. Permanent utensils to screw in.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-313</strong></td>
+  <td><strong>Cheese Toss vents — trigger reliability + max metal behind vent</strong></td>
+  <td><span class="priority p-high">High</span></td>
+  <td>V1: 2nd toss inconsistent. Check cheese consistency. Add max metal behind vent above Informant TV (V1 punch item).</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-315</strong></td>
+  <td><strong>Kitchen Door — DEFINE NEW SKU</strong></td>
+  <td><span class="priority p-critical">Critical</span></td>
+  <td>Brand new in canonical list. No V1 data. Define: purpose, location, hardware, scenic finish, swing direction, integration with Prep walls.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-317</strong></td>
+  <td><strong>Freezer Door — width + magnet + brushing strip</strong></td>
+  <td><span class="priority p-high">High</span></td>
+  <td>V2 width spec updated. Reinforced magnet backing. Brushing strip at top. Edge-banded. Diamond plate to floor — no baseboard.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-401</strong></td>
+  <td><strong>Tetris Shelf — magnet placement at build</strong></td>
+  <td><span class="priority p-medium">Medium</span></td>
+  <td>Magnets placed at build, NOT onsite. Food/resin filled and sealed. Lids epoxied shut. New food specs from R&amp;D pending.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-404</strong></td>
+  <td><strong>Drop Shelf — side pieces + V2 inset door option</strong></td>
+  <td><span class="priority p-medium">Medium</span></td>
+  <td>Side pieces installed (V1 incomplete). V2 option: change door to be more inset (like window) for cleaner finish.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-405</strong></td>
+  <td><strong>Pantry Walls/Floor/Ceiling — cut files + SKU finalization</strong></td>
+  <td><span class="priority p-high">High</span></td>
+  <td>Cut files + ACM order locked. Access panels verified. Confirm SKU vs. site-build.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-503</strong></td>
+  <td><strong>AV/IT Package — camera placement w/ crown moulding depth</strong></td>
+  <td><span class="priority p-medium">Medium</span></td>
+  <td>Camera placement must account for crown moulding depth (V1 install note).</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">MB-502</strong></td>
+  <td><strong>Brain MCP — component screws / access door</strong></td>
+  <td><span class="priority p-medium">Medium</span></td>
+  <td>V1 needed replacement component screws or door. Define final method.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">GLOBAL</strong></td>
+  <td><strong>All maglocks — relax tolerances</strong></td>
+  <td><span class="priority p-high">High</span></td>
+  <td>V1: tolerances too tight across the board. Relax for V2.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">GLOBAL</strong></td>
+  <td><strong>Component face tolerances</strong></td>
+  <td><span class="priority p-medium">Medium</span></td>
+  <td>V1 ran tight everywhere. Relax for V2.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">GLOBAL</strong></td>
+  <td><strong>Brightsigns — 4K upgrade</strong></td>
+  <td><span class="priority p-done">Done</span></td>
+  <td>V2 standard: 4K Brightsigns on all TVs.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">GLOBAL</strong></td>
+  <td><strong>HMI / UI updates</strong></td>
+  <td><span class="priority p-medium">Medium</span></td>
+  <td>Change logo. Change 'Dog' → 'Raven'. Better Tetris photo. Better Wine Rack layout with label indicators.</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">GLOBAL</strong></td>
+  <td><strong>MB-120 Floor finish — final spec</strong></td>
+  <td><span class="priority p-high">High</span></td>
+  <td>V1 mixed peel-and-stick (behind bar) + Pergo Auburn (Dining floor). Define for V2 — is peel-and-stick durable enough or alternative needed?</td>
+</tr><tr>
+  <td><strong style="font-family:'SF Mono',Menlo,monospace">GLOBAL</strong></td>
+  <td><strong>Plumbing cover-up in hallway</strong></td>
+  <td><span class="priority p-low">Low</span></td>
+  <td>Define cover treatment for next install.</td>
+</tr></tbody>
+  </table>
+</section>
+
+<section class="panel" id="inconsistencies">
+  <h2>Cross-document inconsistencies</h2>
+  <p class="lede">Every conflict / gap / missed reference we found across the 5 source documents. Click each card to expand the sources and the recommended fix. The first 3 cards are open by default — the rest are collapsed.</p>
+  <details class="incon-card" open>
+    <summary>
+      <span class="incon-area">SKU naming</span>
+      <span class="incon-item">MB-109 (Wine Crate vs Crate)</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>Shop Deliverables:</strong> Wine Crate</li><li><strong>MB Install Scope (DropdownsData):</strong> Wine Crate</li><li><strong>MB Install Scope (sheet name):</strong> Crate</li><li><strong>TEG Standards Components:</strong> Wine Crate</li></ul>
+      <p class="fix"><strong>Fix:</strong> Standardize on 'Wine Crate'. Update MB Install Scope sheet name and any in-doc references.</p>
+    </div>
+  </details><details class="incon-card" open>
+    <summary>
+      <span class="incon-area">SKU naming</span>
+      <span class="incon-item">MB-505 (Clue Box vs Clux Box)</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>Shop Deliverables:</strong> Clue Box</li><li><strong>MB Install Scope (sheet name):</strong> Clux Box (typo)</li></ul>
+      <p class="fix"><strong>Fix:</strong> Fix typo across all docs. Update MB Install Scope sheet name.</p>
+    </div>
+  </details><details class="incon-card" open>
+    <summary>
+      <span class="incon-area">SKU naming</span>
+      <span class="incon-item">MB-503 (AV / IT Package vs AVIT Package)</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>Shop Deliverables:</strong> AV / IT Package</li><li><strong>MB Install Scope (sheet name):</strong> AVIT Package</li></ul>
+      <p class="fix"><strong>Fix:</strong> Use 'AV / IT Package' going forward. Update install scope sheet name.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">SKU numbering — Dining 112–123 chain</span>
+      <span class="incon-item">Multiple SKU re-numbering</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>MB Install Scope (V1):</strong> MB-113 Chalk Outline · MB-114 Regular's Frame · MB-115 Chalkboard · MB-117 Clock · MB-119 Clue TV · MB-120 Entrance Door Skin · MB-121 Beams · MB-122 Room Decor · MB-123 DR Walls &amp; Trim</li><li><strong>Shop Deliverables (canonical):</strong> MB-112 Chalk Outline · MB-113 Framed Photos · MB-114 Chalkboard · MB-115 Clock · MB-117 Dining Room Clue TV · MB-118 Entry Door Skin · MB-119 Beams · MB-120 Dining Room Walls/Floors/Ceilings</li></ul>
+      <p class="fix"><strong>Fix:</strong> Adopt canonical numbering. Update install elevations, ISOT, BOMs, work orders. MB-122 Room Decor consolidated into MB-120; MB-114 Regular's Frame consolidated into MB-113 Framed Photos.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Obsolete SKUs still referenced</span>
+      <span class="incon-item">MB-001 Evidence Case</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>Shop Deliverables:</strong> STRIKETHROUGH</li><li><strong>MB Install Scope (sheet exists):</strong> MB-001 Evidence Case (sheet still present)</li><li><strong>TEG Standards:</strong> Not listed in Components</li></ul>
+      <p class="fix"><strong>Fix:</strong> Delete MB-001 sheet from MB Install Scope. Confirm no install elevations reference Evidence Case.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Obsolete SKUs still referenced</span>
+      <span class="incon-item">MB-002 Evidence Markers</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>Shop Deliverables:</strong> STRIKETHROUGH</li><li><strong>MB Install Scope (sheet exists):</strong> MB-002 Evidence Markers (sheet still present)</li><li><strong>V1 build:</strong> Used Evidence Markers component bases — still need NFC magnets per V2 punch</li></ul>
+      <p class="fix"><strong>Fix:</strong> Confirm whether markers truly obsolete OR if functionality moved to another SKU. V2 punch still calls for NFC magnets — clarify which SKU owns this.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Obsolete SKUs still referenced</span>
+      <span class="incon-item">MB-116 Champagne Box</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>Shop Deliverables:</strong> STRIKETHROUGH</li><li><strong>TEG Standards Components:</strong> Listed with placement: 'On the wall, above the skinny end of the bar'</li><li><strong>V1 photos:</strong> Visible in V1 install</li></ul>
+      <p class="fix"><strong>Fix:</strong> Remove from TEG Standards Components sheet. Confirm what replaces the puzzle/scenic function (if any).</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Obsolete SKUs still referenced</span>
+      <span class="incon-item">MB-203 Feedback Bin</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>Shop Deliverables:</strong> STRIKETHROUGH</li><li><strong>TEG Standards Components:</strong> Listed: 'In the corner closer to the Prep'</li><li><strong>V1 install:</strong> Visible in Service room V1 photos</li></ul>
+      <p class="fix"><strong>Fix:</strong> Remove from TEG Standards. If feedback collection is still part of gameplay, define new SKU/method.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Obsolete SKUs still referenced</span>
+      <span class="incon-item">MB-402 Poster Compartment + MB-403 Conspiracy Board</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>Shop Deliverables:</strong> Both STRIKETHROUGH</li><li><strong>TEG Standards Components:</strong> Both listed (Pantry)</li><li><strong>V1 punch list:</strong> Conspiracy Board called out for scenic + printed photos</li></ul>
+      <p class="fix"><strong>Fix:</strong> Remove both from TEG Standards. Pantry SKUs simplify to MB-401 Tetris Shelf + MB-404 Drop Shelf + MB-405 Walls + MB-501-505 controls/AVIT/lighting/Clue Box. Confirm Conspiracy Board puzzle function reassigned or removed.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Obsolete SKUs still referenced</span>
+      <span class="incon-item">MB-009 Feedback Sheets, MB-017 Charred Recipe, MB-019 Recipe Book</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>Shop Deliverables:</strong> All STRIKETHROUGH</li><li><strong>MB Install Scope (sheets exist):</strong> Sheets still present</li></ul>
+      <p class="fix"><strong>Fix:</strong> Delete sheets from MB Install Scope. Confirm gameplay function reassigned.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Floor finish</span>
+      <span class="incon-item">Dining Room floor</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>TEG Standards (Floor):</strong> 1/2&quot; Durrock + 1/4&quot; concrete, sloped towards door</li><li><strong>Install Elevations PDF:</strong> Pergo Outlast Auburn Scraped Flooring</li><li><strong>V1 photos:</strong> Wood plank look (Pergo Auburn) confirmed</li></ul>
+      <p class="fix"><strong>Fix:</strong> These are different layers. TEG = GC substrate; Elevations = installer-applied finish. Clarify in TEG Standards 'Final Finish' column by adding the elevation finish reference. Currently column blank in TEG.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Floor finish</span>
+      <span class="incon-item">Service / Prep / Pantry floors</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>TEG Standards:</strong> All 'sanded concrete'</li><li><strong>Install Elevations PDF:</strong> Service: Elffloor peel-and-stick vinyl · Prep: Liquid Rubber Polyurethane (Textured Stone Gray) · Pantry: Midnight Black Coin Pattern Garage Flooring</li><li><strong>V1 photos:</strong> Grey treadplex visible (matches 'Stone Gray' poly)</li></ul>
+      <p class="fix"><strong>Fix:</strong> Same as Dining — TEG describes substrate, elevations describe finish. Populate TEG 'Final Finish' column with elevation references.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Floor — behind bar</span>
+      <span class="incon-item">Dining Room behind-bar inset</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>Elevations callout:</strong> Vinyl flooring begins at inner edge of bar; black aluminum transition strip</li><li><strong>V1 photos:</strong> B&amp;W diamond peel-and-stick visible</li><li><strong>MB Install Scope:</strong> Note from V1: 'Assess peel n stick' — V1 had adhesion issues, used contact cement as fix</li></ul>
+      <p class="fix"><strong>Fix:</strong> Confirm V2 finish: same peel-and-stick (with corrected adhesion) OR alternative. Update MB-120 Dining Walls/Floors/Ceilings SKU spec.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Component placement</span>
+      <span class="incon-item">MB-301 Informant Window</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>TEG Standards Components:</strong> On wall that is MIN through MAX. As close to Service as possible, 6&quot; deep</li><li><strong>V1 install note:</strong> Only works on short wall (per Game Design Action Items)</li><li><strong>V1 punch:</strong> Bowing trim; pull sticker off TV; black out raw plywood wedges</li></ul>
+      <p class="fix"><strong>Fix:</strong> Define solution for non-short-wall placement OR explicitly confirm short-wall requirement in TEG placement parameters.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Component placement</span>
+      <span class="incon-item">MB-104 Bar</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>TEG Standards Components:</strong> Butted up against a wall, left or right facing</li><li><strong>V1 actuals:</strong> Only one facing built — V2 spec calls for flippable cabinet</li><li><strong>V1 photos:</strong> Left-facing in Berry Hill</li></ul>
+      <p class="fix"><strong>Fix:</strong> Build flippable V2 cabinet to support either site orientation.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Component placement</span>
+      <span class="incon-item">MB-309 Pans</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>TEG Standards Components:</strong> On the wall, 3 pipes total, 21&quot; between pipes</li><li><strong>MB Install Scope:</strong> Mount notes: 'Hanging Pans+++...'</li><li><strong>V1 punch:</strong> Lock tite the chain for the pans</li></ul>
+      <p class="fix"><strong>Fix:</strong> Confirm 3-pipe layout in elevations + lock down hardware spec (chain lock-tite). Architect sets to be re-checked per V2 Game Design Action Items.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Scenic scope</span>
+      <span class="incon-item">Phase 2 scenic upgrade (Caterina's Retirement)</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>MB Install Scope:</strong> Not captured in SOW</li><li><strong>V1 photos (April 12–17):</strong> Visible: gold pinstripe trim, dark teal lower wainscoting, trellis with ivy + fairy lights, hanging foliage, white floral baskets, La Dolce Vita neon, Rosso's Ristorante panel, Pizzeria cheese-wheel, Caterina's menu, period framed posters</li><li><strong>Game Design Action Items:</strong> Curtains above DR window mentioned; Room Decor specs called for — but no Phase 2 doc</li></ul>
+      <p class="fix"><strong>Fix:</strong> Document Phase 2 scenic as part of MB-120 / MB-205 / MB-318 / MB-405 walls SKUs. Capture: paint codes for green/teal wainscoting, gold trim spec, foliage species, neon sign vendor, framed poster vendor. Add to scenic standards.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Scenic — paint codes</span>
+      <span class="incon-item">Dark teal / forest green wainscoting</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>MB Install Scope:</strong> Not documented</li><li><strong>TEG Standards (Wall sheet):</strong> Only SW Valentine maroon listed for Dining</li><li><strong>V1 photos:</strong> Clear dark teal/forest green on lower wainscoting</li></ul>
+      <p class="fix"><strong>Fix:</strong> ADD to TEG Standards: paint code for green wainscoting (sample needed from Berry Hill). Likely SW dark teal or forest green family. Confirm with Scenic.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Scenic — trim</span>
+      <span class="incon-item">Gold pinstripe trim</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>MB Install Scope:</strong> Not documented</li><li><strong>TEG Standards (Wall sheet):</strong> Not listed in legend</li><li><strong>V1 photos:</strong> Visible across all Dining Room walls — divides wall panels into framed bays</li></ul>
+      <p class="fix"><strong>Fix:</strong> ADD gold trim to MB-603 Lumber and Trim Package. Spec: thin gold pinstripe wood or applied paint. Confirm vendor/material.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Hours estimate</span>
+      <span class="incon-item">V1 install hours (149h est vs 261h actual)</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>MB Install Scope estimate:</strong> 148h total</li><li><strong>MB Install Scope V1 actuals:</strong> 260.5h</li></ul>
+      <p class="fix"><strong>Fix:</strong> Revise estimate model. Kitchen + Service combined was 76% over estimate. Dining ran on estimate but Phase 2 scenic adds ~40+ hours not captured.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">V1-only items</span>
+      <span class="incon-item">Multiple 'V1 Only' tasks in MB Install Scope deliverable sheets</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>MB Install Scope (Investigation Board):</strong> 'Replace plexi with updated graphic' — V1 Only</li><li><strong>MB Install Scope (Beam install):</strong> Various installer notes — V1 Only</li><li><strong>MB Install Scope (Cut RO for Utensil Match):</strong> V1 Only</li></ul>
+      <p class="fix"><strong>Fix:</strong> These should NOT carry over to new instances. Hub strips V1-only tasks. Confirm next-instance task list with PM before install kickoff.</p>
+    </div>
+  </details><details class="incon-card" >
+    <summary>
+      <span class="incon-area">Door — Service/Prep double doors</span>
+      <span class="incon-item">Spring hinge behavior</span>
+    </summary>
+    <div class="incon-body">
+      <h5>Conflicting sources</h5>
+      <ul class="sources"><li><strong>TEG Standards (Door sheet):</strong> Spring hinge notation is to spring the door OPEN (not closed)</li><li><strong>V1 punch:</strong> 'Figure out double doors spring' — V1 had issues</li><li><strong>V1 install note:</strong> 'Set spring hinges or add springs so pops open'</li></ul>
+      <p class="fix"><strong>Fix:</strong> Standardize spring spec. Verify hinge model + spring tension at install for V2.</p>
+    </div>
+  </details>
+</section>
+
+<footer>
+  Murder Meatball Game Design Hub · V1→V2 checklist · 17 SKU changes · 32 V2 actions · 22 inconsistencies<br>
+  Sources: Shop Deliverables · MB Install Scope (V1) · MB TEG Standards · MB INSTALL ELEVATIONS · Berry Hill V1 photos<br>
+  Companion: Install Hub (25-day room-by-room playbook)
+</footer>
+
+</main>
+
+<script>
+  const links = document.querySelectorAll('nav.tabs a');
+  const sections = [...links].map(l => document.querySelector(l.getAttribute('href')));
+  function onScroll() {
+    const y = window.scrollY + 100;
+    let active = sections[0];
+    for (const s of sections) { if (s && s.offsetTop <= y) active = s; }
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + active.id));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  links.forEach(l => l.addEventListener('click', e => {
+    const t = document.querySelector(l.getAttribute('href'));
+    if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 60, behavior: 'smooth' }); }
+  }));
+</script>
+</body>
+</html>

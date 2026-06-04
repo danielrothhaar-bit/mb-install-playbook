@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Murder Meatball — Install Playbook</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --maroon: #8B0000; --maroon-dark: #5a0202; --indigo: #2E2A3E; --gold: #C8A951;
+    --cream: #FDF6E3; --bg: #F8F5F0; --ink: #1F1B24; --muted: #6F6A78; --line: #E1DAD0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Inter','Helvetica Neue',Arial,sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  .hero { background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 50%, var(--indigo) 100%); color: #fff; padding: 64px 32px 72px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, rgba(200,169,81,0.22), transparent 42%), radial-gradient(circle at 82% 72%, rgba(200,169,81,0.16), transparent 42%); }
+  .hero-inner { position: relative; max-width: 1100px; margin: 0 auto; }
+  .eyebrow { letter-spacing: 0.2em; text-transform: uppercase; font-size: 12px; color: var(--gold); margin-bottom: 10px; }
+  .hero h1 { font-size: 46px; margin: 0 0 10px; font-weight: 800; }
+  .hero p { font-size: 18px; margin: 0; opacity: 0.88; max-width: 640px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 36px 32px 64px; }
+  h2 { font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 40px 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  a.card { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: 0 3px 14px rgba(0,0,0,0.04); transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease; }
+  a.card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.10); border-color: var(--gold); }
+  .card .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--maroon); background: rgba(139,0,0,0.07); padding: 3px 9px; border-radius: 999px; margin-bottom: 12px; }
+  .card.primary { border-color: var(--maroon); box-shadow: 0 6px 22px rgba(139,0,0,0.12); }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; font-size: 14px; color: var(--muted); }
+  .card .meta { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  footer { max-width: 1100px; margin: 0 auto; padding: 0 32px 48px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">The Escape Game</div>
+      <h1>Murder Meatball — Install Playbook</h1>
+      <p>Interactive hubs and reference documents for the Murder Meatball install. Tap any hub to open it in the browser, or download the source docs.</p>
+    </div>
+  </header>
+
+  <main>
+    <h2>Interactive Hubs</h2>
+    <div class="grid">
+      <a class="card primary" href="Murder_Meatball_Install_Hub.html">
+        <span class="tag">Primary</span>
+        <h3>Install Hub</h3>
+        <p>The full install playbook with embedded photos, scope, and standards.</p>
+        <div class="meta">HTML · latest</div>
+      </a>
+      <a class="card" href="Murder_Meatball_Hub.html">
+        <h3>Install + Design Hub</h3>
+        <p>Combined install and game-design overview.</p>
+        <div class="meta">HTML</div>
+      </a>
+      <a class="card" href="Murder_Meatball_GameDesign_Hub.html">
+        <h3>Game Design Hub</h3>
+        <p>Game design reference, V1 → V2.</p>
+        <div class="meta">HTML</div>
+      </a>
+      <a class="card" href="MB_Photo_Picker.html">
+        <h3>Photo Picker</h3>
+        <p>Browse and tag the 471-photo install set.</p>
+        <div class="meta">HTML</div>
+      </a>
+    </div>
+
+    <h2>Earlier Hub Versions</h2>
+    <div class="grid">
+      <a class="card" href="Murder_Meatball_Install_Hub_v4.html">
+        <h3>Install Hub — v4</h3>
+        <p>GC Handoff + TEG Standards.</p>
+        <div class="meta">HTML · archived</div>
+      </a>
+      <a class="card" href="Murder_Meatball_Install_Hub_v3.html">
+        <h3>Install Hub — v3</h3>
+        <p>Reconciled v3.</p>
+        <div class="meta">HTML · archived</div>
+      </a>
+    </div>
+
+    <h2>Reference Documents</h2>
+    <div class="grid">
+      <a class="card" href="MB%20INSTALL%20ELEVATIONS.pdf">
+        <span class="tag">PDF</span>
+        <h3>Install Elevations</h3>
+        <p>Full elevation drawings.</p>
+        <div class="meta">PDF · 56 MB</div>
+      </a>
+      <a class="card" href="MB%20Install%20Scope.xlsx">
+        <span class="tag">XLSX</span>
+        <h3>Install Scope</h3>
+        <p>Scope of work spreadsheet.</p>
+        <div class="meta">Excel · 4.5 MB</div>
+      </a>
+      <a class="card" href="Murder_Meatball_Install_Handoff.docx">
+        <span class="tag">DOCX</span>
+        <h3>Install Handoff</h3>
+        <p>Install handoff document.</p>
+        <div class="meta">Word · 2.1 MB</div>
+      </a>
+      <a class="card" href="Murder_Meatball_Handoff.docx">
+        <span class="tag">DOCX</span>
+        <h3>Handoff</h3>
+        <p>Project handoff document.</p>
+        <div class="meta">Word</div>
+      </a>
+      <a class="card" href="mb_photo_tags_2026-05-18.json">
+        <span class="tag">JSON</span>
+        <h3>Photo Tags</h3>
+        <p>Photo tag dataset (2026-05-18).</p>
+        <div class="meta">JSON</div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    Murder Meatball Install Playbook · The Escape Game
+  </footer>
+</body>
+</html>
