@@ -1,11 +1,9 @@
 # Murder Meatball — Install Playbook (Web App)
 
 A small Node/Express app that serves the Murder Meatball install playbook: the
-interactive HTML hubs (each self-contained, with embedded photos) plus the
-reference documents (PDF elevations, scope spreadsheet, handoff docs, photo
-tags, and the raw process-shot photos).
-
-A branded landing page at `/` links to everything.
+interactive Install Hub (self-contained, with embedded photos), served directly
+at `/`, plus the Environmentals & Finishes reference PDF (linked from the hub's
+Overview) and the raw process-shot photos as downloadable source material.
 
 ## Project layout
 
@@ -15,9 +13,8 @@ A branded landing page at `/` links to everything.
 ├── package.json       # start script + deps
 ├── railway.json       # Railway build/deploy config
 └── public/            # everything served at the site root
-    ├── index.html     # landing page
-    ├── Murder_Meatball_Install_Hub.html   # primary hub
-    ├── ...other hubs / docs...
+    ├── index.html     # the Install Hub (served at /)
+    ├── Meatball_Environmentals_and_Finishes.pdf   # reference doc
     └── Process shots/ # raw source photos + walkthrough video
 ```
 
@@ -48,7 +45,7 @@ Every push to the deploy branch then redeploys automatically.
 
 ## Notes
 
-- The HTML hubs embed their own images as base64, so they render without the
+- The Install Hub embeds its own images as base64, so it renders without the
   `Process shots/` folder. That folder (~970 MB of raw source photos plus a
   walkthrough `.mp4`) is included as downloadable source material.
 - This site is fully public — no authentication. Don't commit anything that
